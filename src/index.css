@@ -1,0 +1,18 @@
+@import "./styles/base.css";
+@import "./styles/home.css";
+@import "./styles/pages.css";
+@import "./styles/polish.css";
+/* Brand inline styles */
+.brand { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.brand .brand-mark {
+  width: 28px; height: 28px; border-radius: 8px; background: var(--orange); color: #fff; display: grid; place-items: center; flex: none; margin-right: 6px;
+}
+.brand .brand-name {
+  font-family: "Unbounded", var(--display); font-size: 11px; font-weight: 800; letter-spacing: 0.045em; text-transform: uppercase; line-height: 1.15; white-space: nowrap; color: var(--ink);
+}
+.brand .brand-sub {
+  font-family: var(--mono); font-size: 7.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); white-space: nowrap;
+}
+.brand-sm { font-size: 9px; }
+.brand-sm .brand-name { font-size: 9px; }
+.brand-sm .brand-sub { display: none; }

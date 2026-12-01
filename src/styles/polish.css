@@ -1,0 +1,102 @@
+/* =========================================================================
+   Finishing details
+   ========================================================================== */
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.key:disabled {
+  background: var(--stone);
+  color: var(--tertiary);
+  cursor: not-allowed;
+  transform: none;
+}
+
+.fs-art {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+}
+
+.event-title {
+  display: block;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.028em;
+  line-height: 1.25;
+}
+.event-desc {
+  display: block;
+}
+.event-meta {
+  display: flex;
+}
+.event-date {
+  display: flex;
+}
+
+.sermon-row .row-title {
+  display: block;
+  font-size: 16.5px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+}
+
+.impact-bar {
+  display: block;
+}
+
+.footer-links > span {
+  display: block;
+}
+
+.eyebrow + h2,
+.eyebrow + h3 {
+  margin-top: 10px;
+}
+
+.section-head .eyebrow {
+  margin-bottom: 0;
+}
+
+.subscribe-note {
+  flex-basis: 100%;
+}
+
+/* Keep long unbroken content inside cards on small screens */
+.mono,
+.sermon-title,
+.event-title,
+.fs-body h2,
+.modal h3 {
+  overflow-wrap: anywhere;
+}
+
+/* Slightly stronger focus ring for dark surfaces */
+.visit-inner :focus-visible,
+.give-band :focus-visible,
+.fs-body :focus-visible {
+  outline-color: var(--orange-pale);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sermon-card,
+  .card,
+  .feature {
+    transition: none;
+  }
+  .sermon-card:hover,
+  .feature:hover {
+    transform: none;
+  }
+}
