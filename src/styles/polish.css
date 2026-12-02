@@ -16,46 +16,6 @@
   transform: none;
 }
 
-.fs-art {
-  display: block;
-  width: 100%;
-  padding: 0;
-  border: 0;
-  overflow: hidden;
-  text-align: left;
-  color: inherit;
-  cursor: pointer;
-}
-
-.event-title {
-  display: block;
-  font-size: 18px;
-  font-weight: 600;
-  letter-spacing: -0.028em;
-  line-height: 1.25;
-}
-.event-desc {
-  display: block;
-}
-.event-meta {
-  display: flex;
-}
-.event-date {
-  display: flex;
-}
-
-.sermon-row .row-title {
-  display: block;
-  font-size: 16.5px;
-  font-weight: 600;
-  letter-spacing: -0.025em;
-  line-height: 1.25;
-}
-
-.impact-bar {
-  display: block;
-}
-
 .footer-links > span {
   display: block;
 }
@@ -69,34 +29,1086 @@
   margin-bottom: 0;
 }
 
-.subscribe-note {
-  flex-basis: 100%;
-}
-
 /* Keep long unbroken content inside cards on small screens */
 .mono,
-.sermon-title,
-.event-title,
-.fs-body h2,
 .modal h3 {
   overflow-wrap: anywhere;
 }
 
 /* Slightly stronger focus ring for dark surfaces */
-.visit-inner :focus-visible,
-.give-band :focus-visible,
-.fs-body :focus-visible {
+.visit-inner :focus-visible {
   outline-color: var(--orange-pale);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sermon-card,
   .card,
   .feature {
     transition: none;
   }
-  .sermon-card:hover,
   .feature:hover {
     transform: none;
   }
+}
+
+/* =========================================================================
+   Navigation — full-width dark bar that becomes a floating pill on scroll
+   ========================================================================== */
+
+.nav-shell {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  transform: none;
+  width: 100%;
+  display: block;
+  padding: 0;
+  z-index: 70;
+  pointer-events: none;
+  transition: padding 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-bar {
+  pointer-events: auto;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 84px;
+  padding: 0 clamp(18px, 3vw, 44px);
+  background: #0b0b0b;
+  border: 1px solid transparent;
+  border-radius: 0;
+  transition: height 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    background 360ms ease, border-color 360ms ease, border-radius 360ms ease,
+    box-shadow 360ms ease;
+}
+
+.nav-shell.scrolled {
+  padding: 12px clamp(14px, 3vw, 40px) 0;
+}
+
+.nav-shell.scrolled .nav-bar {
+  height: 66px;
+  border-radius: 24px;
+  background: rgba(13, 13, 13, 0.86);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.34);
+}
+
+/* Brand */
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 0;
+  color: #fff;
+  text-decoration: none;
+}
+
+.nav-logo {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  display: block;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #191919;
+  transition: width 360ms ease, height 360ms ease;
+}
+
+.nav-logo img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.nav-brand-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.nav-brand-name {
+  font-family: "Unbounded", var(--display);
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.nav-brand-sub {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.46);
+  white-space: nowrap;
+}
+
+/* Center links */
+.nav-links {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nav-links a {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.55);
+  background: transparent;
+  text-decoration: none;
+  transition: color 200ms ease, background 200ms ease;
+}
+
+.nav-links a:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.nav-links a.active {
+  color: #fff;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.13);
+}
+
+/* Right actions */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  flex: none;
+}
+
+.nav-icon-btn {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: #f0a12b;
+  text-decoration: none;
+  transition: background 200ms ease, border-color 200ms ease, color 200ms ease,
+    transform 200ms ease;
+}
+
+.nav-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #ffb84d;
+  transform: translateY(-1px);
+}
+
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 20px;
+  border-radius: 12px;
+  background: #fff;
+  color: #111;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background 200ms ease, transform 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.nav-cta:hover {
+  background: #f1f1f1;
+  color: #111;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+}
+
+.nav-burger {
+  display: none;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 12px;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #fff;
+  transition: background 200ms ease;
+}
+
+.nav-burger:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+/* Mobile menu */
+.mobile-menu {
+  background: #0b0b0b;
+  color: #fff;
+  padding: 0 clamp(18px, 5vw, 28px) 30px;
+  z-index: 95;
+}
+
+.mobile-menu .mm-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 84px;
+  flex: none;
+}
+
+.mobile-menu .mm-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  text-decoration: none;
+  min-width: 0;
+}
+
+.mobile-menu .mm-close {
+  position: static;
+  inset: auto;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #fff;
+  display: grid;
+  place-items: center;
+}
+
+.mobile-menu .mm-links {
+  display: flex;
+  flex-direction: column;
+  margin-top: 14px;
+}
+
+.mobile-menu a.big {
+  color: #fff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: clamp(26px, 9vw, 32px);
+}
+
+.mobile-menu a.big:hover {
+  color: #ffb84d;
+}
+
+.mobile-menu a.big.active {
+  color: #f0a12b;
+}
+
+.mobile-menu .mm-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.mobile-menu .mm-cta {
+  flex: 1;
+  justify-content: center;
+  padding-block: 14px;
+}
+
+.mobile-menu .mm-foot {
+  margin-top: auto;
+  padding-top: 32px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.mobile-menu .mm-foot b {
+  color: #fff;
+}
+
+/* Responsive */
+@media (max-width: 1080px) {
+  .nav-links {
+    display: none;
+  }
+  .nav-burger {
+    display: grid;
+  }
+}
+
+@media (max-width: 640px) {
+  .nav-shell.scrolled {
+    padding: 8px 10px 0;
+  }
+  .nav-bar {
+    height: 72px;
+    padding: 0 14px;
+    gap: 10px;
+  }
+  .nav-shell.scrolled .nav-bar {
+    height: 62px;
+  }
+  .nav-logo {
+    width: 38px;
+    height: 38px;
+  }
+  .nav-shell.scrolled .nav-logo {
+    width: 34px;
+    height: 34px;
+  }
+  .nav-brand-name {
+    font-size: 15px;
+  }
+  .nav-brand-sub {
+    display: none;
+  }
+  .nav-icon-btn {
+    display: none;
+  }
+  .nav-cta {
+    padding: 11px 15px;
+    font-size: 13px;
+  }
+  .nav-actions {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 400px) {
+  .nav-cta {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-shell,
+  .nav-bar,
+  .nav-logo {
+    transition: none;
+  }
+  .nav-icon-btn:hover,
+  .nav-cta:hover {
+    transform: none;
+  }
+}
+
+/* Keep call / directions / CTA visible inside the mobile menu on phones */
+.mobile-menu .nav-icon-btn { display: grid; }
+.mobile-menu .mm-cta { display: inline-flex; }
+
+/* Nav: medium-width floating pill at all scroll positions, one consistent color */
+.nav-shell,
+.nav-shell.scrolled {
+  padding: 16px clamp(14px, 3vw, 40px) 0;
+}
+
+.nav-bar,
+.nav-shell.scrolled .nav-bar {
+  width: min(1080px, 100%);
+  margin: 0 auto;
+  height: 76px;
+  border-radius: 22px;
+  background: #121212;
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+}
+
+.nav-shell.scrolled .nav-bar {
+  height: 66px;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.38);
+}
+
+@media (max-width: 640px) {
+  .nav-shell,
+  .nav-shell.scrolled {
+    padding: 10px 10px 0;
+  }
+  .nav-bar,
+  .nav-shell.scrolled .nav-bar {
+    width: 100%;
+    height: 66px;
+    border-radius: 18px;
+  }
+  .nav-shell.scrolled .nav-bar {
+    height: 60px;
+  }
+}
+
+/* Nav states: full-width bar at the very top, medium floating pill once scrolled */
+.nav-shell {
+  padding: 0;
+}
+
+.nav-shell.scrolled {
+  padding: 12px clamp(14px, 3vw, 40px) 0;
+}
+
+.nav-bar {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  height: 84px;
+  border-radius: 0;
+  background: #0b0b0b;
+  border-color: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.nav-shell.scrolled .nav-bar {
+  width: min(1080px, 100%);
+  margin: 0 auto;
+  height: 66px;
+  border-radius: 22px;
+  background: #121212;
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.38);
+}
+
+@media (max-width: 640px) {
+  .nav-shell.scrolled {
+    padding: 8px 10px 0;
+  }
+  .nav-bar {
+    width: 100%;
+    height: 72px;
+    border-radius: 0;
+  }
+  .nav-shell.scrolled .nav-bar {
+    width: 100%;
+    height: 60px;
+    border-radius: 18px;
+  }
+}
+
+/* =========================================================================
+   Nav — blends with the light hero at top, cream floating pill on scroll
+   ========================================================================== */
+
+.nav-bar {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.nav-logo {
+  border-color: var(--line);
+  background: #fff;
+}
+
+.nav-brand-name {
+  color: var(--ink);
+}
+
+.nav-brand-sub {
+  color: var(--muted);
+}
+
+.nav-links a {
+  color: rgba(10, 10, 10, 0.58);
+}
+
+.nav-links a:hover {
+  color: var(--ink);
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.nav-links a.active {
+  color: #fff;
+  background: var(--ink);
+}
+
+.nav-icon-btn {
+  color: var(--orange-dark);
+  background: #fff;
+  border-color: var(--line);
+}
+
+.nav-icon-btn:hover {
+  color: var(--orange);
+  background: #fff;
+  border-color: rgba(0, 0, 0, 0.18);
+}
+
+.nav-cta {
+  background: var(--ink);
+  color: #fff;
+}
+
+.nav-cta:hover {
+  background: #232323;
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+}
+
+.nav-burger {
+  background: #fff;
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.nav-burger:hover {
+  background: #fff;
+  color: var(--ink);
+  border-color: rgba(0, 0, 0, 0.18);
+}
+
+.nav-shell.scrolled .nav-bar {
+  background: var(--surface);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  border-color: var(--line);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
+}
+
+/* Mobile menu keeps its dark overlay, so restore light-on-dark controls there */
+.mobile-menu .nav-brand-name {
+  color: #fff;
+}
+
+.mobile-menu .nav-logo {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: #191919;
+}
+
+.mobile-menu .nav-cta {
+  background: #fff;
+  color: #111;
+}
+
+.mobile-menu .nav-cta:hover {
+  background: #f1f1f1;
+  color: #111;
+}
+
+.mobile-menu .nav-icon-btn {
+  color: #f0a12b;
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.mobile-menu .nav-icon-btn:hover {
+  color: #ffb84d;
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+/* =========================================================================
+   Nav — matches the portfolio recording: a dark medium pill at all times
+   (fixed while scrolling), logo + name, centered links, icon buttons, CTA
+   ========================================================================== */
+
+.nav-shell,
+.nav-shell.scrolled {
+  padding: 9px clamp(14px, 3vw, 40px) 0;
+}
+
+.nav-bar,
+.nav-shell.scrolled .nav-bar {
+  width: min(1050px, 100%);
+  margin: 0 auto;
+  height: 72px;
+  border-radius: 14px;
+  background: rgba(18, 18, 18, 0.97);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+}
+
+.nav-shell.scrolled .nav-bar {
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.3);
+}
+
+.nav-logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 9px;
+  border-color: rgba(255, 255, 255, 0.14);
+  background: #191919;
+}
+
+.nav-brand-name {
+  font-size: 17px;
+  color: #fff;
+}
+
+.nav-brand-sub {
+  color: rgba(255, 255, 255, 0.46);
+}
+
+.nav-links a {
+  color: rgba(255, 255, 255, 0.56);
+}
+
+.nav-links a:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.nav-links a.active {
+  color: #fff;
+  background: #2b2b2b;
+}
+
+.nav-icon-btn {
+  width: 42px;
+  height: 42px;
+  color: #f0a12b;
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.11);
+}
+
+.nav-icon-btn:hover {
+  color: #ffb84d;
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.nav-cta {
+  padding: 11px 19px;
+  background: #fff;
+  color: #111;
+}
+
+.nav-cta:hover {
+  background: #f1f1f1;
+  color: #111;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24);
+}
+
+.nav-burger {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+.nav-burger:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+@media (max-width: 640px) {
+  .nav-shell,
+  .nav-shell.scrolled {
+    padding: 8px 10px 0;
+  }
+  .nav-bar,
+  .nav-shell.scrolled .nav-bar {
+    width: 100%;
+    height: 64px;
+    border-radius: 14px;
+  }
+  .nav-logo {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+/* =========================================================================
+   Nav — back to the light look that blends with the hero;
+   only the portfolio-style floating/shrinking animation is kept.
+   ========================================================================== */
+
+.nav-shell {
+  padding: 0;
+}
+
+.nav-shell.scrolled {
+  padding: 12px clamp(14px, 3vw, 40px) 0;
+}
+
+.nav-bar {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  height: 84px;
+  border-radius: 0;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  transition: width 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    margin 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    background 360ms ease, border-color 360ms ease,
+    border-radius 360ms ease, box-shadow 360ms ease;
+}
+
+.nav-shell.scrolled .nav-bar {
+  width: min(1050px, 100%);
+  margin: 0 auto;
+  height: 66px;
+  border-radius: 22px;
+  background: var(--surface);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  border-color: var(--line);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
+}
+
+.nav-logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  border-color: var(--line);
+  background: #fff;
+}
+
+.nav-brand-name {
+  font-size: 17px;
+  color: var(--ink);
+}
+
+.nav-brand-sub {
+  color: var(--muted);
+}
+
+.nav-links a {
+  color: rgba(10, 10, 10, 0.58);
+}
+
+.nav-links a:hover {
+  color: var(--ink);
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.nav-links a.active {
+  color: #fff;
+  background: var(--ink);
+}
+
+.nav-icon-btn {
+  width: 42px;
+  height: 42px;
+  color: var(--orange-dark);
+  background: #fff;
+  border-color: var(--line);
+}
+
+.nav-icon-btn:hover {
+  color: var(--orange);
+  background: #fff;
+  border-color: rgba(0, 0, 0, 0.18);
+}
+
+.nav-cta {
+  padding: 11px 19px;
+  background: var(--ink);
+  color: #fff;
+}
+
+.nav-cta:hover {
+  background: #232323;
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+}
+
+.nav-burger {
+  background: #fff;
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.nav-burger:hover {
+  background: #fff;
+  color: var(--ink);
+  border-color: rgba(0, 0, 0, 0.18);
+}
+
+@media (max-width: 640px) {
+  .nav-shell.scrolled {
+    padding: 8px 10px 0;
+  }
+  .nav-bar {
+    width: 100%;
+    height: 72px;
+    border-radius: 0;
+  }
+  .nav-shell.scrolled .nav-bar {
+    width: 100%;
+    height: 60px;
+    border-radius: 18px;
+  }
+  .nav-logo {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+/* Nav geometry: a wide transparent container at rest, contracting into the
+   cream pill while scrolling (then dissolving again when scrolling stops). */
+.nav-bar {
+  width: min(1140px, 100%);
+  max-width: 1140px;
+  margin: 0 auto;
+  transition: width 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    margin 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 300ms ease, border-color 300ms ease,
+    border-radius 300ms ease, box-shadow 300ms ease;
+}
+
+.nav-shell.scrolled .nav-bar {
+  width: min(1050px, 100%);
+  max-width: 1050px;
+}
+
+@media (max-width: 640px) {
+  .nav-bar {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+  }
+  .nav-shell.scrolled .nav-bar {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+/* Smoother nav morph: the pill is a fading layer instead of a colour swap,
+   with a soft spring-like curve and gentler size change. */
+.nav-bar {
+  width: min(1140px, 100%);
+  max-width: 1140px;
+  height: 78px;
+  border-radius: 20px;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  transition: width 520ms cubic-bezier(0.16, 1, 0.3, 1),
+    height 520ms cubic-bezier(0.16, 1, 0.3, 1),
+    margin 520ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-radius 520ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: width, height;
+}
+
+.nav-bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 480ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-shell.scrolled .nav-bar::before {
+  opacity: 1;
+}
+
+.nav-shell.scrolled .nav-bar {
+  width: min(1050px, 100%);
+  max-width: 1050px;
+  height: 68px;
+  margin: 0 auto;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.nav-brand,
+.nav-actions {
+  position: relative;
+  z-index: 1;
+}
+
+.nav-links {
+  z-index: 1;
+}
+
+@media (max-width: 640px) {
+  .nav-bar {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    height: 68px;
+    border-radius: 18px;
+  }
+  .nav-shell.scrolled .nav-bar {
+    width: 100%;
+    max-width: none;
+    height: 62px;
+    border-radius: 18px;
+  }
+}
+
+/* =========================================================================
+   Nav — final: one centered floating cream bar at all times
+   (brand + links + actions combined, like the LARPR header)
+   ========================================================================== */
+
+.nav-shell,
+.nav-shell.scrolled {
+  padding: 12px clamp(14px, 3vw, 40px) 0;
+}
+
+.nav-bar,
+.nav-shell.scrolled .nav-bar {
+  width: min(1140px, 100%);
+  max-width: 1140px;
+  margin: 0 auto;
+  height: 76px;
+  border-radius: 18px;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.nav-bar::before,
+.nav-shell.scrolled .nav-bar::before {
+  opacity: 1;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07);
+  transition: none;
+}
+
+@media (max-width: 640px) {
+  .nav-shell,
+  .nav-shell.scrolled {
+    padding: 10px 10px 0;
+  }
+  .nav-bar,
+  .nav-shell.scrolled .nav-bar {
+    width: 100%;
+    max-width: none;
+    height: 64px;
+    border-radius: 16px;
+  }
+  .nav-bar::before,
+  .nav-shell.scrolled .nav-bar::before {
+    border-radius: 16px;
+  }
+}
+
+/* =========================================================================
+   Nav — glassy, minimal floating bar; turns transparent over content on scroll
+   ========================================================================== */
+
+.nav-bar,
+.nav-shell.scrolled .nav-bar {
+  height: 68px;
+  border-radius: 14px;
+}
+
+.nav-bar::before,
+.nav-shell.scrolled .nav-bar::before {
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+  transition: background-color 320ms ease, border-color 320ms ease,
+    box-shadow 320ms ease;
+}
+
+.nav-shell.scrolled .nav-bar::before {
+  background: rgba(255, 255, 255, 0.42);
+  border-color: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+}
+
+/* Minimal desktop bar: brand, links, CTA only */
+.nav-bar > .nav-actions > .nav-icon-btn {
+  display: none;
+}
+
+/* Minimal active state: just emphasis, no filled pill */
+.nav-links a.active {
+  background: transparent;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.nav-links a.active:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+@media (max-width: 640px) {
+  .nav-bar,
+  .nav-shell.scrolled .nav-bar {
+    height: 62px;
+    border-radius: 14px;
+  }
+  .nav-bar::before,
+  .nav-shell.scrolled .nav-bar::before {
+    border-radius: 14px;
+  }
+}
+
+/* Keep the Google Maps location marker red (grayscale was turning it gray) */
+.map-frame iframe,
+.map-card iframe {
+  filter: none;
+}
+
+/* Hero eyebrow: drop the orange rule, put the accent on the text itself */
+.hero-copy .eyebrow {
+  gap: 0;
+  color: var(--ink2);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+.hero-copy .eyebrow::before {
+  display: none;
+}
+
+/* Readability: Home service times + address (dark "Sunday mornings" panel) */
+.visit-time b { font-size: 14px; color: #fff; }
+.visit-time span { font-size: 13px; color: var(--orange-pale); }
+.visit-time small { font-size: 11px; color: rgba(255, 255, 255, 0.65); }
+.visit-address { font-size: 13.5px; color: rgba(255, 255, 255, 0.92); }
+.visit-address small { font-size: 10.5px; color: rgba(255, 255, 255, 0.6); }
+
+/* Readability: service times + address on light info cards (Contact) */
+.info-card p { font-size: 14px; color: var(--ink2); }
+
+/* 'Living by Faith Community Church Family': one line on wide screens, readable, no overflow */
+.section-hero {
+  max-width: 100%;
+  font-size: clamp(20px, 3vw, 42px);
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  white-space: normal;
+}
+@media (min-width: 720px) {
+  .section-hero { white-space: nowrap; }
 }

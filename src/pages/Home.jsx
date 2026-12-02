@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import {
   CHURCH,
-  EVENTS,
+  DAILY_VERSES,
   EXPECT,
   HERO_IMAGES,
   MARQUEE,
@@ -12,7 +12,6 @@ import {
 import Icon from "../components/Icon";
 import Reveal from "../components/Reveal";
 import { SectionHead } from "../components/PageTop";
-import EventRow from "../components/EventRow";
 
 export default function Home() {
   return (
@@ -27,6 +26,7 @@ export default function Home() {
 }
 
 function Hero() {
+  const verse = wordForToday();
   return (
     <section className="hero">
       <div className="container">
@@ -34,9 +34,9 @@ function Hero() {
           <div className="hero-copy">
             <p className="eyebrow bf">A church family in Nagcarlan</p>
             <h1 className="bf" style={{ "--d": "70ms" }}>
-              Rooted in faith.
+              Rooted in Faith.
               <br />
-              <span className="accent">Alive</span> in grace.
+              <span className="accent">Alive</span> in Grace.
             </h1>
             <p className="hero-lead bf" style={{ "--d": "140ms" }}>
               We are ordinary people in Nagcarlan learning that God&apos;s grace is enough
@@ -66,33 +66,23 @@ function Hero() {
               <div className="arch-rim" />
             </div>
 
-            <div className="v-card v-this">
-              <span className="v-eyebrow">
-                <span className="announce-dot" style={{ background: "var(--green)" }} />
-                This Sunday
-              </span>
-              <span className="v-time">9:00 AM</span>
-              <span className="v-sub">Worship, the Word &amp; fellowship · about 90 minutes</span>
-              <span className="v-divider" />
-              <span className="v-address">
-                <Icon name="pin" size={13} />
-                {CHURCH.address}
-              </span>
-              <Link className="v-link" to="/contact">
-                Save me a seat <Icon name="arrow" size={12} />
-              </Link>
-            </div>
+            <div className="hero-side">
+              <div className="v-card v-stat">
+                <span className="v-eyebrow">Our family</span>
+                <span className="v-big">180+</span>
+                <span className="v-cap">friends and neighbors, and growing</span>
+              </div>
 
-            <div className="v-card v-stat">
-              <span className="v-eyebrow">Our family</span>
-              <span className="v-big">180+</span>
-              <span className="v-cap">friends and neighbors, and growing</span>
-            </div>
+              <div className="v-card v-time-card">
+                <span className="v-eyebrow">This Sunday</span>
+                <span className="v-time">9:00 AM</span>
+              </div>
 
-            <div className="v-card v-verse">
-              <span className="v-eyebrow">A word for today</span>
-              <q>Come to me, all who are weary and burdened, and I will give you rest.</q>
-              <span className="v-ref">Matthew 11:28</span>
+              <div className="v-card v-verse">
+                <span className="v-eyebrow">A word for today</span>
+                <q>{verse.text}</q>
+                <span className="v-ref">{verse.ref}</span>
+              </div>
             </div>
           </div>
         </div>
@@ -108,6 +98,16 @@ function Hero() {
       </div>
     </section>
   );
+}
+
+// Pick one verse for "A word for today" based on the current date. Stable
+// within a day; changes every day. `DAILY_VERSES` cycles in order.
+function wordForToday(date = new Date(), list = DAILY_VERSES) {
+  if (!list || list.length === 0) return { text: "", ref: "" };
+  const startOfYear = new Date(date.getFullYear(), 0, 0);
+  const dayOfYear = Math.floor((date - startOfYear) / 86400000); // 1..366
+  const index = ((dayOfYear % list.length) + list.length) % list.length;
+  return list[index];
 }
 
 // Auto-rotating image carousel inside the hero arch. Cycles through `images`
@@ -162,6 +162,8 @@ function Expect() {
   return (
     <section className="section">
       <div className="container">
+        <h2 className="section-hero">Living by Faith Community Church Family</h2>
+        <CelebrationStrip />
         <SectionHead
           eyebrow="New here?"
           title="What to expect on a Sunday"
@@ -178,32 +180,17 @@ function Expect() {
               <p>
                 Most of us don&apos;t. We gather each Sunday to sing, open Scripture, pray,
                 and remember that we belong to God and to one another. If it&apos;s your
-                first time, say hello at the welcome desk — we&apos;ll save you a seat and
-                a cup of coffee.
+                first time, say hello at the welcome desk — we&apos;ll save you a seat.
+                After the service, join a cell group to reflect on the message and pray
+                together.
               </p>
             </div>
             <div className="bento-foot">
               <span className="chip">Casual dress</span>
-              <span className="chip">90 minutes</span>
+              <span className="chip">120 minutes</span>
               <span className="chip">Kids church</span>
-              <span className="chip">Coffee after</span>
+              <span className="chip">Cell group</span>
             </div>
-            <svg className="bento-sketch" viewBox="0 0 300 300" fill="none" aria-hidden="true">
-              <path
-                d="M35 300V150a115 115 0 0 1 230 0v150"
-                stroke="#d35722"
-                strokeOpacity="0.3"
-                strokeWidth="1.4"
-              />
-              <path
-                d="M65 300V155a85 85 0 0 1 170 0v145"
-                stroke="#d35722"
-                strokeOpacity="0.2"
-                strokeWidth="1.4"
-              />
-              <path d="M150 35v230M65 200h170" stroke="#d35722" strokeOpacity="0.18" />
-              <path d="M150 40 40 300M150 40l110 260" stroke="#d35722" strokeOpacity="0.12" />
-            </svg>
           </Reveal>
 
           <div className="bento-side">
@@ -257,7 +244,6 @@ function Visit() {
               <Icon name="pin" size={16} />
               <span>
                 {CHURCH.address}
-                <small>Near the town plaza · street parking available</small>
               </span>
             </div>
             <div className="visit-actions">
@@ -309,14 +295,47 @@ function Upcoming() {
           link="/events"
           linkLabel="All events"
         />
-        <Reveal className="event-list">
-          {EVENTS.slice(0, 3).map((event) => (
-            <EventRow key={event.id} event={event} to="/events" />
-          ))}
+        <Reveal className="upcoming-empty">
+          <h3>No upcoming events available right now.</h3>
+          <p>
+            We are praying and planning what comes next. Please check back soon
+            for new gatherings and ways to serve.
+          </p>
         </Reveal>
       </div>
     </section>
   );
 }
 
-/* GiveBand + Subscribe removed from home page */
+
+// Images from public/celebration. A straight row of image boxes (no curves).
+const CELEBRATION_IMAGES = [
+  "/celebration/celebration1.jpg",
+  "/celebration/celebration2.jpg",
+  "/celebration/celebration3.jpg",
+  "/celebration/celebration4.jpg",
+  "/celebration/celebration5.jpg",
+  "/celebration/celebration6.jpg",
+];
+
+function CelebrationStrip({ images = CELEBRATION_IMAGES }) {
+  const slides = images.filter(Boolean);
+  if (slides.length === 0) return null;
+  // Duplicate the list so the marquee loops seamlessly.
+  const items = [...slides, ...slides];
+
+  return (
+    <div
+      className="celebration-marquee"
+      aria-label="Celebrating God's faithfulness"
+    >
+      <div className="celebration-track">
+        {items.map((src, i) => (
+          <div className="celebration-frame" key={`${src}-${i}`}>
+            <img src={src} alt="" loading="lazy" aria-hidden="true" />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}

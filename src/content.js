@@ -4,19 +4,27 @@
    and events without touching the layout.
    ========================================================================= */
 
+import youthPhoto from "./assets/ministries/youth/y1.jpg";
+import kidsPhoto from "./assets/ministries/kids/kids1.jpg";
+import schoolPhoto from "./assets/ministries/school/school1.jpg";
+import prisonPhoto from "./assets/ministries/prison/prison1.jpg";
+import musicPhoto from "./assets/ministries/music/m1.jpg";
+
 export const CHURCH = {
   name: "Living by Faith Community Church",
   shortName: "Living by Faith",
   initials: "LBF",
-  tagline: "Rooted in faith. Alive in grace.",
+  tagline: "Rooted in Faith. Alive in Grace.",
   locality: "Nagcarlan, Laguna",
-  address: "Brgy. Poblacion, Nagcarlan, Laguna 4002",
-  addressNote: "Edit the exact street address in src/content.js",
-  mapsQuery: "Nagcarlan, Laguna, Philippines",
-  directionsUrl: "https://www.google.com/maps/search/?api=1&query=Nagcarlan%2C+Laguna%2C+Philippines",
+  address: "Purok 5, Brgy. Manaol, Nagcarlan, Laguna",
+  addressNote: "",
+  mapsQuery: "14.1820945,121.3611768",
+  // Pinned to JCOHFC Brgy. Manaol, Nagcarlan, Laguna.
+  mapLocation: "14.1820945,121.3611768",
+  directionsUrl: "https://www.google.com/maps/place/JCOHFC+Brgy.+Manaol+Nagcarlan+Laguna/@14.1822213,121.3613245,26a,75y,200.22h,78.1t/data=!3m7!1e1!3m5!1sF5wyllq956pjnTXV5UxFPA!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D11.900929478184295%26panoid%3DF5wyllq956pjnTXV5UxFPA%26yaw%3D200.21924730790062!7i16384!8i8192!4m10!1m2!2m1!1sPurok+5+Brgy.+Manaol,+Nagcarlan,+Laguna,+Philippines!3m6!1s0x33bd59005621efc7:0xf8401e833a7c896f!8m2!3d14.1820945!4d121.3611768!15sCjRQdXJvayA1IEJyZ3kuIE1hbmFvbCwgTmFnY2FybGFuLCBMYWd1bmEsIFBoaWxpcHBpbmVzkgEGY2h1cmNo4AEA!16s%2Fg%2F11yx7ry1wy?hl=en-US&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
   phone: "+63 912 345 6789",
   phoneHref: "tel:+639123456789",
-  email: "hello@livingbyfaith.church",
+  email: "livingbyfaithcc@gmail.com",
   // Optional: paste a Formspree / Basin / other form endpoint here.
   // Leave empty to fall back to opening the visitor's email app.
   formEndpoint: "",
@@ -24,28 +32,17 @@ export const CHURCH = {
   serviceShort: "Sunday · 9 AM",
   languages: "Worship in English & Tagalog",
   socials: [
-    { label: "Facebook", href: "https://facebook.com", icon: "facebook" },
+    { label: "Facebook", href: "https://www.facebook.com/profile.php?id=100084749504626", icon: "facebook" },
     { label: "Instagram", href: "https://instagram.com", icon: "instagram" },
     { label: "YouTube", href: "https://youtube.com", icon: "youtube" },
   ],
 };
 
 export const SERVICE_TIMES = [
-  {
-    label: "Sunday Worship",
-    time: "9:00 AM",
-    note: "Worship, the Word, and fellowship. About 90 minutes, with kids church for ages 3–12.",
-  },
-  {
-    label: "Prayer & Praise",
-    time: "Wed · 7:00 PM",
-    note: "A quiet midweek hour to pray together and sing. All are welcome.",
-  },
-  {
-    label: "Youth Night",
-    time: "Fri · 6:30 PM",
-    note: "Games, honest conversation, and faith for students in high school and college.",
-  },
+  { label: "Monday Dawn Watch", time: "5:00 AM", note: "" },
+  { label: "Friday Prayer Meeting", time: "4:00 PM", note: "" },
+  { label: "Sunday Service", time: "9:00 AM", note: "" },
+  { label: "Sunday Youth Fellowship", time: "4:00 PM", note: "" },
 ];
 
 export const NAV_LINKS = [
@@ -64,6 +61,9 @@ export const MARQUEE = [
   "Grace",
   "Nagcarlan",
   "Come as you are",
+  "Faith",
+  "Love",
+  "Hope",
 ];
 
 // Home hero carousel — drop your 5 images in public/ and update these paths.
@@ -74,6 +74,19 @@ export const HERO_IMAGES = [
   "/hero3.jpg",
   "/hero4.jpg",
   "/hero5.jpg",
+];
+
+// "A word for today" on the home hero. One verse per day, chosen by the
+// current date in src/pages/Home.jsx (changes every day; stable within a day).
+export const DAILY_VERSES = [
+  { text: "Come to me, all who are weary and burdened, and I will give you rest.", ref: "Matthew 11:28" },
+  { text: "The Lord is my shepherd; I shall not want.", ref: "Psalm 23:1" },
+  { text: "I can do all things through him who strengthens me.", ref: "Philippians 4:13" },
+  { text: "Your word is a lamp to my feet and a light to my path.", ref: "Psalm 119:105" },
+  { text: "Be still, and know that I am God.", ref: "Psalm 46:10" },
+  { text: "Love your neighbor as yourself.", ref: "Matthew 22:39" },
+  { text: "And we know that for those who love God all things work together for good.", ref: "Romans 8:28" },
+  { text: "The steadfast love of the Lord never ceases; his mercies never come to an end.", ref: "Lamentations 3:22-23" },
 ];
 
 export const EXPECT = [
@@ -96,9 +109,9 @@ export const EXPECT = [
     tone: "green",
   },
   {
-    title: "Coffee after service",
-    body: "Stay a while. There is always pandesal and a seat at the table for you.",
-    icon: "coffee",
+    title: "Cell group",
+    body: "Reflect on the message together after the service a small group to share, pray, and grow through the week.",
+    icon: "users",
     tone: "blue",
   },
 ];
@@ -106,7 +119,7 @@ export const EXPECT = [
 export const STATS = [
   { value: "2020", label: "Planted in Nagcarlan" },
   { value: "180+", label: "Members & friends" },
-  { value: "12", label: "Ministries serving" },
+  { value: "10", label: "Ministries serving" },
   { value: "9AM", label: "Every Sunday" },
 ];
 
@@ -116,24 +129,28 @@ export const VALUES = [
     body: "Scripture shapes how we worship, decide, and love. We open the Bible every time we gather.",
     tone: "orange",
     icon: "book",
+    image: "/whatshapeus/word_centered.jpg",
   },
   {
     title: "Grace-shaped",
     body: "We are not a museum of good people. We are a hospital for the honest and the tired.",
     tone: "green",
     icon: "heart",
+    image: "/whatshapeus/grace_shaped.jpg",
   },
   {
     title: "Neighbor-loving",
-    body: "Faith is measured in ordinary kindness — at home, at work, and down the street.",
+    body: "Faith is measured in ordinary kindness at home, at work, and down the street.",
     tone: "blue",
     icon: "users",
+    image: "/whatshapeus/neighbor-loving.jpg",
   },
   {
     title: "Spirit-led",
     body: "We pray before we plan, and we leave room for God to interrupt our agenda.",
     tone: "purple",
     icon: "spark",
+    image: "/whatshapeus/spirit_led.jpg",
   },
 ];
 
@@ -165,72 +182,87 @@ export const BELIEFS = [
 ];
 
 // Ministries shown on the About page.
-//   image: path to an image in public/  (e.g. "/ministries/youth.jpg")
-//   video: a local file in public/      (e.g. "/ministries/youth.mp4")
-//          or a YouTube / Vimeo URL. Leave empty to hide the player.
+//   All ministry photos live in src/assets/ministries/<slug>/ and are picked up
+//   automatically by src/gallery.js. Drop new files in the matching folder.
 export const MINISTRIES = [
   {
-    title: "Youth ministry",
+    slug: "youth",
+    title: "Youth Ministry",
     body: "High school and college students meet to grow in faith, ask honest questions, and serve together.",
-    image: "/ministries/Youth1.jpg",
+    image: youthPhoto,
+    gallery: [],
     video: "",
   },
   {
-    title: "Kids ministry",
+    slug: "kids",
+    title: "Kids Ministry",
     body: "A safe, joyful space for children to learn Scripture, sing, and know they are loved.",
-    image: "/ministries/kids1.jpg",
+    image: kidsPhoto,
+    gallery: [],
     video: "",
   },
   {
-    title: "Bible study",
+    slug: "school",
+    title: "School Ministry",
     body: "Small groups and classes that open God's Word together and apply it to everyday life.",
-    image: "",
+    image: schoolPhoto,
+    gallery: [],
     video: "",
   },
   {
-    title: "Music ministry",
+    slug: "music",
+    title: "Music Ministry",
     body: "Singers and musicians lead worship and help the church meet God through song.",
-    image: "",
+    image: musicPhoto,
+    gallery: [],
     video: "",
   },
   {
-    title: "Media ministry",
+    slug: "media",
+    title: "Media Ministry",
     body: "Volunteers share what God is doing through photos, video, livestreaming, and online updates.",
     image: "",
+    gallery: [],
     video: "",
   },
   {
-    title: "Prison ministry",
+    slug: "prison",
+    title: "Prison Ministry",
     body: "We share hope, prayer, and care with people in prison and support their families.",
-    image: "",
+    image: prisonPhoto,
+    gallery: [],
     video: "",
   },
 ];
 
 export const LEADERSHIP = [
   {
-    name: "Joel Santos",
-    role: "Lead Pastor",
-    bio: "Joel has shepherded this church for over twenty years. He loves slow mornings, strong coffee, and the book of Luke.",
+    name: "Rev.Ptr.Kirt James T. Afable",
+    role: "Head Pastor",
+    bio: "Head Pastor of our church, providing spiritual leadership, faithful teaching, and pastoral care for the whole congregation.",
     tone: "orange",
+    image: "/leaders/leader1.png",
   },
   {
-    name: "Mara Reyes",
-    role: "Worship & Discipleship",
-    bio: "Mara leads our worship teams and small groups. She believes a good question is a form of hospitality.",
+    name: "Ptr.Mj Lasara",
+    role: "Pastor",
+    bio: "Pastor serving our church with prayer, Scripture, and gentle shepherding of God's people.",
     tone: "purple",
+    image: "/leaders/leader2.png",
   },
   {
-    name: "Daniel Cruz",
-    role: "Youth & Families",
-    bio: "Daniel spends his week with students and his weekends making sure nobody eats lunch alone.",
+    name: "Ptr.Romeo Orio",
+    role: "Pastor",
+    bio: "Pastor walking alongside our church in worship, teaching, and care for families and newcomers.",
     tone: "green",
+    image: "/leaders/leader3.png",
   },
   {
-    name: "Ruth Mendoza",
-    role: "Community Care",
-    bio: "Ruth coordinates our care teams and outreach. If there is a need in the barangay, she probably knows about it.",
+    name: "Ms.Jhudelyne Fortuna",
+    role: "Youth Leader",
+    bio: "Youth Leader guiding our young people in faith, community, and discipleship.",
     tone: "blue",
+    image: "/leaders/leader5.jpg",
   },
 ];
 
@@ -310,7 +342,13 @@ export const EVENTS = [
   },
 ];
 
-export const WEEKLY_RHYTHM = SERVICE_TIMES;
+export const WEEKLY_RHYTHM = [
+  { label: "Monday - Dawn Watch", time: "5:00am", note: "" },
+  { label: "Tuesday, Wednesday, Thursday - Bible study", time: "4:00pm", note: "" },
+  { label: "Friday - Prayer Meeting", time: "4:00pm", note: "" },
+  { label: "Saturday - Church Cleaning", time: "",  },
+  { label: "Sunday - Worship Service", time: "9:00am", note: "" },
+];
 
 export const CONTACT_TOPICS = [
   "Planning a visit",
@@ -324,15 +362,15 @@ export const CONTACT_TOPICS = [
 export const FAQS = [
   {
     q: "What should I wear?",
-    a: "Whatever you already own. You will see everything from barong to basketball shorts — come comfortable.",
+    a: "Church wear.",
   },
   {
     q: "Where do I park?",
-    a: "There is street parking along the chapel and a small lot behind the fellowship hall. Volunteers in orange lanyards will point you the way.",
+    a: "There is street parking along the church and a small lot behind the fellowship hall.",
   },
   {
     q: "How long is the service?",
-    a: "About 90 minutes: singing, a Scripture reading, a 30–35 minute message, and a short time of prayer. Coffee follows.",
+    a: "About 120 minutes: singing, a Scripture reading, a 40-50 minute message, and a short time of prayer. Reflection follows.",
   },
   {
     q: "Is there something for my kids?",
@@ -340,8 +378,3 @@ export const FAQS = [
   },
 ];
 
-export const OFFICE_HOURS = [
-  ["Monday – Thursday", "9:00 AM – 4:00 PM"],
-  ["Friday", "9:00 AM – 12:00 PM"],
-  ["Sunday", "8:00 AM – 12:00 PM"],
-];

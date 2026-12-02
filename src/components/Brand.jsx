@@ -1,8 +1,4 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
-import Icon from "./Icon";
-
-const brandHref = "https://www.facebook.com/LivingbyFaithNagcarlan";
 
 export default function Brand({ size = "md", as: Tag = "span" }) {
   const [mounted, setMounted] = useState(false);

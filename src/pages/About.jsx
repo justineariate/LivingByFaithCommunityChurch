@@ -7,6 +7,7 @@ import { PageTop, SectionHead } from '../components/PageTop';
 
 export default function About() {
   const [openBelief, setOpenBelief] = useState(0);
+  const [activePhoto, setActivePhoto] = useState(null);
 
   return (
     <>
@@ -35,11 +36,31 @@ export default function About() {
                 key={value.title}
                 delay={index * 60}
               >
-                <span className="icon-tile">
-                  <Icon name={value.icon} size={20} />
-                </span>
-                <h3>{value.title}</h3>
-                <p>{value.body}</p>
+                {value.image ? (
+                  <button
+                    type="button"
+                    className="value-photo"
+                    onClick={() => setActivePhoto({ image: value.image, name: value.title })}
+                    aria-label={`View photo for ${value.title}`}
+                  >
+                    <img
+                      className="value-image"
+                      src={value.image}
+                      alt={value.title}
+                      loading="lazy"
+                    />
+                    <span className="value-photo-view" aria-hidden="true">
+                      View
+                    </span>
+                  </button>
+                ) : null}
+                <div className="value-body">
+                  <span className="icon-tile">
+                    <Icon name={value.icon} size={20} />
+                  </span>
+                  <h3>{value.title}</h3>
+                  <p>{value.body}</p>
+                </div>
               </Reveal>
             ))}
           </div>
@@ -80,16 +101,59 @@ export default function About() {
                   key={leader.name}
                   delay={index * 60}
                 >
-                  <span className="avatar">{initials}</span>
-                  <div>
+                  {leader.image ? (
+                    <button
+                      type="button"
+                      className="leader-photo"
+                      onClick={() => setActivePhoto(leader)}
+                      aria-label={`View photo of ${leader.name}`}
+                    >
+                      <img
+                        className="avatar-img"
+                        src={leader.image}
+                        alt={leader.name}
+                        loading="lazy"
+                      />
+                      <span className="leader-photo-view" aria-hidden="true">
+                        View
+                      </span>
+                    </button>
+                  ) : (
+                    <span className="avatar">{initials}</span>
+                  )}
+                  <div className="leader-info">
                     <h4>{leader.name}</h4>
                     <span className="role">{leader.role}</span>
+                    <p>{leader.bio}</p>
                   </div>
-                  <p>{leader.bio}</p>
                 </Reveal>
               );
             })}
           </div>
+          {activePhoto && (
+            <div
+              className="lightbox"
+              role="dialog"
+              aria-modal="true"
+              aria-label={`Photo of ${activePhoto.name}`}
+              onClick={() => setActivePhoto(null)}
+            >
+              <button
+                type="button"
+                className="lightbox-close"
+                onClick={() => setActivePhoto(null)}
+                aria-label="Close"
+              >
+                <Icon name="close" size={22} />
+              </button>
+              <img
+                className="lightbox-img"
+                src={activePhoto.image}
+                alt={activePhoto.name}
+                onClick={(event) => event.stopPropagation()}
+              />
+            </div>
+          )}
         </div>
       </section>
 
@@ -147,7 +211,7 @@ export default function About() {
                 life sorted. Just come. {CHURCH.service} in {CHURCH.locality}.
               </p>
             </div>
-            <p className="mb-2">
+            <p>
               {CHURCH.service} in {CHURCH.locality}
             </p>
           </Reveal>
@@ -160,22 +224,25 @@ export default function About() {
 function MinistryCard({ ministry, index }) {
   return (
     <Reveal className="ministry-card" delay={index * 60}>
-      <div className="ministry-media">
-        {ministry.image ? (
-          <img src={ministry.image} alt={ministry.title} loading="lazy" />
-        ) : (
-          <span className="ministry-placeholder">Add your image</span>
-        )}
-      </div>
-      <div className="ministry-body">
-        <h3>{ministry.title}</h3>
-        <p>{ministry.body}</p>
-        {ministry.video ? (
-          <VideoEmbed src={ministry.video} title={`${ministry.title} video`} />
-        ) : (
-          <span className="ministry-video-empty">Add your video</span>
-        )}
-      </div>
+      <Link className="ministry-link" to={`/ministries/${ministry.slug}`}>
+        <div className="ministry-media">
+          {ministry.image ? (
+            <img src={ministry.image} alt={ministry.title} loading="lazy" />
+          ) : (
+            <span className="ministry-placeholder">Add your image</span>
+          )}
+        </div>
+        <div className="ministry-body">
+          <h3>{ministry.title}</h3>
+          <p>{ministry.body}</p>
+          <span className="ministry-view">View gallery</span>
+          {ministry.video ? (
+            <VideoEmbed src={ministry.video} title={`${ministry.title} video`} />
+          ) : (
+            <span className="ministry-video-empty">Add your video</span>
+          )}
+        </div>
+      </Link>
     </Reveal>
   );
 }

@@ -1,17 +1,15 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { CHURCH, EVENTS, SERVICE_TIMES } from "../content";
-import EventRow from "../components/EventRow";
+import { EVENTS, WEEKLY_RHYTHM } from "../content";
 import Icon from "../components/Icon";
 import Modal from "../components/Modal";
 import Reveal from "../components/Reveal";
 import { PageTop, SectionHead } from "../components/PageTop";
-import { dateParts, downloadICS } from "../utils/date";
 
 export default function Events() {
   const [selected, setSelected] = useState(null);
+  const [showEvents, setShowEvents] = useState(true);
   const featured = EVENTS.find((event) => event.featured) || EVENTS[0];
-  const featuredDate = dateParts(featured.date);
 
   return (
     <>
@@ -29,57 +27,19 @@ export default function Events() {
         </Link>
       </PageTop>
 
-      <section className="section">
-        <div className="container">
-          <Reveal className={`featured-event tone-${featured.tone}`}>
-            <div className="fe-date">
-              <span className="m">{featuredDate.month}</span>
-              <span className="d">{featuredDate.day}</span>
-              <span className="w">{featuredDate.weekday}</span>
-            </div>
-            <div>
-              <span className={`chip tone ${featured.tone}`}>{featured.tag}</span>
-              <h2 style={{ marginTop: 10 }}>{featured.title}</h2>
-              <div className="fe-meta">
-                <span>
-                  <Icon name="clock" size={13} /> {featured.time} – {featured.endTime}
-                </span>
-                <span>
-                  <Icon name="pin" size={13} /> {featured.location}
-                </span>
-                <span>
-                  <Icon name="calendar" size={13} /> {featuredDate.long}
-                </span>
-              </div>
-              <p className="desc">{featured.description}</p>
-            </div>
-            <div className="fe-actions">
-              <button className="key" onClick={() => setSelected(featured)}>
-                Event details
-                <Icon name="arrow" size={15} />
-              </button>
-              <button className="mini-key inv" onClick={() => downloadICS(featured, CHURCH)}>
-                <Icon name="calendar" size={13} />
-                Add to calendar
-              </button>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
       <section className="section tight">
         <div className="container">
           <SectionHead
             eyebrow="Weekly rhythm"
             title="A gentle rhythm to belong to"
-            text="Beyond Sunday, there are a few regular spaces to pray, grow, and be known. No sign-up needed for most of them."
+            text="Beyond Sunday, there are a few regular spaces to pray, grow, and be known. No sign-up needed for most of them. Just come and attend the weekly activity."
           />
           <div className="weekly-grid">
-            {SERVICE_TIMES.map((service, index) => (
+            {WEEKLY_RHYTHM.map((service, index) => (
               <Reveal className="weekly-card" key={service.label} delay={index * 60}>
-                <p className="eyebrow">{service.time}</p>
+                {service.time ? <p className="eyebrow">{service.time}</p> : null}
                 <b>{service.label}</b>
-                <p>{service.note}</p>
+                {service.note ? <p>{service.note}</p> : null}
               </Reveal>
             ))}
           </div>
@@ -93,11 +53,18 @@ export default function Events() {
             title="Everything coming up"
             text="Tap any event for the details, or add it straight to your calendar."
           />
-          <Reveal className="event-list">
-            {EVENTS.map((event) => (
-              <EventRow key={event.id} event={event} onSelect={setSelected} />
-            ))}
-          </Reveal>
+
+          <button
+            type="button"
+            className="events-toggle"
+            onClick={() => setShowEvents((value) => !value)}
+            aria-expanded={showEvents}
+          >
+            {showEvents ? "Hide events" : "Show all events"}
+            <Icon name="chevron" size={16} />
+          </button>
+
+          <div id="all-events" hidden={!showEvents} />
 
           <div
             className="subscribe"
@@ -122,43 +89,7 @@ export default function Events() {
       </section>
 
       <Modal open={Boolean(selected)} onClose={() => setSelected(null)} label="Event details">
-        {selected && (
-          <>
-            <p className="modal-series">
-              {dateParts(selected.date).long} · {selected.tag}
-            </p>
-            <h3>{selected.title}</h3>
-            <div className="modal-meta">
-              <span>
-                <Icon name="clock" size={13} /> {selected.time} – {selected.endTime}
-              </span>
-              <span>
-                <Icon name="pin" size={13} /> {selected.location}
-              </span>
-            </div>
-            <p className="modal-blurb">{selected.description}</p>
-            <div className="scripture-box">
-              <b>Good to know</b>
-              Children are welcome at every event. If you have questions about
-              accessibility, parking, or what to bring, message us — we will help.
-            </div>
-            <div className="modal-actions">
-              <button className="key orange" onClick={() => downloadICS(selected, CHURCH)}>
-                <Icon name="calendar" size={15} />
-                Add to calendar
-              </button>
-              <a
-                className="key light"
-                href={CHURCH.directionsUrl}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Get directions
-                <Icon name="external" size={14} />
-              </a>
-            </div>
-          </>
-        )}
+        {selected && <p className="modal-blurb">Not available</p>}
       </Modal>
     </>
   );

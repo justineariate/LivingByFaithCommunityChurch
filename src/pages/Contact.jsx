@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { CHURCH, CONTACT_TOPICS, FAQS, OFFICE_HOURS, SERVICE_TIMES } from "../content";
+import { CHURCH, CONTACT_TOPICS, FAQS, SERVICE_TIMES } from "../content";
 import Icon from "../components/Icon";
 import Reveal from "../components/Reveal";
 import { PageTop, SectionHead } from "../components/PageTop";
@@ -228,13 +228,6 @@ export default function Contact() {
                     <a href={CHURCH.phoneHref}>{CHURCH.phone}</a>
                     <br />
                     <a href={`mailto:${CHURCH.email}`}>{CHURCH.email}</a>
-                  </p>
-                  <p style={{ marginTop: 5 }}>
-                    {OFFICE_HOURS.map(([day, hours]) => (
-                      <span key={day} style={{ display: "block" }}>
-                        {day} · {hours}
-                      </span>
-                    ))}
                   </p>
                 </div>
               </Reveal>
