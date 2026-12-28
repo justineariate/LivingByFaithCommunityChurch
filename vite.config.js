@@ -1,64 +1,65 @@
 import path from "node:path";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
-import { MOMENTS_DIR, syncMomentsOrder } from "./scripts/moments-order.mjs";
+import { ORDER_SOURCES, syncImageOrder } from "./scripts/image-order.mjs";
 
-const MOMENTS_ORDER_ID = "virtual:moments-order";
-const RESOLVED_MOMENTS_ORDER_ID = `\0${MOMENTS_ORDER_ID}`;
 const IMAGE_RE = /\.(jpe?g|png|webp|avif|gif)$/i;
+const RESOLVED_PREFIX = "\0";
 
-function momentsOrderPlugin() {
+function galleryOrderPlugin() {
   let root = process.cwd();
-  let manifest = {};
+  const manifests = {};
+  const resolvedIdFor = (source) => `${RESOLVED_PREFIX}${source.virtualId}`;
 
-  const sync = () => {
-    manifest = syncMomentsOrder(root);
+  const syncAll = () => {
+    for (const source of ORDER_SOURCES) {
+      manifests[source.name] = syncImageOrder(root, source);
+    }
   };
 
   return {
-    name: "moments-order",
+    name: "gallery-order",
     configResolved(resolvedConfig) {
       root = resolvedConfig.root;
     },
     buildStart() {
-      sync();
+      syncAll();
     },
     resolveId(id) {
-      if (id === MOMENTS_ORDER_ID) return RESOLVED_MOMENTS_ORDER_ID;
+      for (const source of ORDER_SOURCES) {
+        if (id === source.virtualId) return resolvedIdFor(source);
+      }
     },
     load(id) {
-      if (id === RESOLVED_MOMENTS_ORDER_ID) {
-        return `export default ${JSON.stringify(manifest)};`;
+      for (const source of ORDER_SOURCES) {
+        if (id === resolvedIdFor(source)) {
+          return `export default ${JSON.stringify(manifests[source.name] || {})};`;
+        }
       }
     },
     configureServer(server) {
-      sync();
-
-      const momentsDir = path.resolve(root, MOMENTS_DIR);
+      syncAll();
 
       const refresh = (file) => {
-        const relative = path.relative(momentsDir, file);
-        if (
-          !relative ||
-          relative.startsWith("..") ||
-          path.isAbsolute(relative) ||
-          !IMAGE_RE.test(file)
-        ) {
-          return;
-        }
+        if (!IMAGE_RE.test(file)) return;
 
-        sync();
+        const matched = ORDER_SOURCES.find((source) => {
+          const relative = path.relative(path.resolve(root, source.dir), file);
+          return relative && !relative.startsWith("..") && !path.isAbsolute(relative);
+        });
+        if (!matched) return;
 
-        const orderModule = server.moduleGraph.getModuleById(
-          RESOLVED_MOMENTS_ORDER_ID
-        );
-        if (orderModule) server.moduleGraph.invalidateModule(orderModule);
+        syncAll();
 
-        const globImporters =
-          server.moduleGraph.getModulesByFile(path.resolve(root, "src/moments.js")) ||
-          [];
-        for (const moduleNode of globImporters) {
-          server.moduleGraph.invalidateModule(moduleNode);
+        for (const source of ORDER_SOURCES) {
+          const orderModule = server.moduleGraph.getModuleById(resolvedIdFor(source));
+          if (orderModule) server.moduleGraph.invalidateModule(orderModule);
+
+          const globImporters =
+            server.moduleGraph.getModulesByFile(path.resolve(root, source.importer)) || [];
+          for (const moduleNode of globImporters) {
+            server.moduleGraph.invalidateModule(moduleNode);
+          }
         }
 
         // Let Vite finish processing the added/removed asset before reloading.
@@ -72,7 +73,7 @@ function momentsOrderPlugin() {
 }
 
 export default defineConfig({
-  plugins: [react(), momentsOrderPlugin()],
+  plugins: [react(), galleryOrderPlugin()],
   server: {
     port: 5173,
     open: true,
