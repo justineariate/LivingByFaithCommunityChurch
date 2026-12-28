@@ -5,6 +5,7 @@ import Footer from "./components/Footer";
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Events from "./pages/Events";
+import Moments from "./pages/Moments";
 import Contact from "./pages/Contact";
 import Ministry from "./pages/Ministry";
 
@@ -30,6 +31,7 @@ export default function App() {
           <Route path="/about" element={<About />} />
           <Route path="/ministries/:slug" element={<Ministry />} />
           <Route path="/events" element={<Events />} />
+          <Route path="/moments" element={<Moments />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

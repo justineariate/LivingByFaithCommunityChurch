@@ -49,6 +49,7 @@ export const NAV_LINKS = [
   { label: "Home", to: "/" },
   { label: "About", to: "/about" },
   { label: "Events", to: "/events" },
+  { label: "Moments", to: "/moments" },
   { label: "Contact", to: "/contact" },
 ];
 
@@ -339,6 +340,21 @@ export const EVENTS = [
     tone: "red",
     description:
       "We close our doors on Sunday morning to open them to the barangay. Clean-ups, repairs, and a shared lunch.",
+  },
+];
+
+export const MOMENTS_GATHERINGS = [
+  {
+    id: "youth-gathering",
+    title: "Youth Gathering",
+    eyebrow: "Young people",
+    description: "Photos from our youth gatherings, fellowships, and shared moments together.",
+  },
+  {
+    id: "church-gathering",
+    title: "Church Gathering",
+    eyebrow: "Church family",
+    description: "Photos from our church-wide gatherings and celebrations.",
   },
 ];
 
