@@ -53,8 +53,13 @@ export default function Ministry() {
   );
 }
 
+const PHOTOS_PER_PAGE = 20;
+
 function Gallery({ images, title }) {
   const [active, setActive] = useState(null);
+  const [visibleCount, setVisibleCount] = useState(PHOTOS_PER_PAGE);
+  const visibleImages = images.slice(0, visibleCount);
+  const hasMorePhotos = visibleImages.length < images.length;
 
   const close = useCallback(() => setActive(null), []);
   const prev = useCallback(
@@ -85,7 +90,7 @@ function Gallery({ images, title }) {
   return (
     <>
       <div className="ministry-gallery">
-        {images.map((src, index) => (
+        {visibleImages.map((src, index) => (
           <button
             key={`${src}-${index}`}
             type="button"
@@ -101,6 +106,23 @@ function Gallery({ images, title }) {
           </button>
         ))}
       </div>
+
+      {hasMorePhotos && (
+        <div className="gallery-more">
+          <button
+            type="button"
+            className="events-toggle"
+            onClick={() =>
+              setVisibleCount((count) =>
+                Math.min(count + PHOTOS_PER_PAGE, images.length)
+              )
+            }
+          >
+            View more
+            <Icon name="chevron" size={16} />
+          </button>
+        </div>
+      )}
 
       {active !== null && (
         <div

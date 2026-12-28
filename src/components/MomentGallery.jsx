@@ -2,13 +2,13 @@ import { useCallback, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import Icon from "./Icon";
 
-const INITIAL_PHOTO_LIMIT = 12;
+const PHOTOS_PER_PAGE = 20;
 
 export default function MomentGallery({ photos, title }) {
   const [active, setActive] = useState(null);
-  const [showAll, setShowAll] = useState(false);
-  const hasMorePhotos = photos.length > INITIAL_PHOTO_LIMIT;
-  const visiblePhotos = showAll ? photos : photos.slice(0, INITIAL_PHOTO_LIMIT);
+  const [visibleCount, setVisibleCount] = useState(PHOTOS_PER_PAGE);
+  const visiblePhotos = photos.slice(0, visibleCount);
+  const hasMorePhotos = visiblePhotos.length < photos.length;
 
   const close = useCallback(() => setActive(null), []);
   const prev = useCallback(
@@ -70,14 +70,17 @@ export default function MomentGallery({ photos, title }) {
       </div>
 
       {hasMorePhotos && (
-        <div className="moments-more">
+        <div className="gallery-more">
           <button
             type="button"
             className="events-toggle"
-            onClick={() => setShowAll((value) => !value)}
-            aria-expanded={showAll}
+            onClick={() =>
+              setVisibleCount((count) =>
+                Math.min(count + PHOTOS_PER_PAGE, photos.length)
+              )
+            }
           >
-            {showAll ? "Show fewer photos" : "View all photos"}
+            View more
             <Icon name="chevron" size={16} />
           </button>
         </div>

@@ -120,13 +120,13 @@
   opacity: 1;
 }
 
-.moments-more {
+.gallery-more {
   display: flex;
   justify-content: center;
   margin-top: clamp(18px, 2.4vw, 26px);
 }
 
-.moments-more .events-toggle {
+.gallery-more .events-toggle {
   margin: 0;
 }
 
