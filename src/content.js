@@ -9,6 +9,7 @@ import kidsPhoto from "./assets/ministries/kids/kids1.jpg";
 import schoolPhoto from "./assets/ministries/school/school1.jpg";
 import prisonPhoto from "./assets/ministries/prison/prison1.jpg";
 import musicPhoto from "./assets/ministries/music/m1.jpg";
+import mediaPhoto from "./assets/ministries/media/e324b016-33c8-4272-8dd9-0876def2a481.jpg";
 
 export const CHURCH = {
   name: "Living by Faith Community Church",
@@ -222,7 +223,7 @@ export const MINISTRIES = [
     slug: "media",
     title: "Media Ministry",
     body: "Volunteers share what God is doing through photos, video, livestreaming, and online updates.",
-    image: "",
+    image: mediaPhoto,
     gallery: [],
     video: "",
   },
