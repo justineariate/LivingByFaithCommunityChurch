@@ -9,6 +9,23 @@
       content="Living by Faith Community Church is a family in Nagcarlan, Laguna gathering every Sunday at 9:00 AM to worship, open the Word, and love our neighbors. Come as you are."
     />
     <meta name="theme-color" content="#f2f1ee" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("lbf-theme");
+          var theme =
+            stored ||
+            (window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light");
+          document.documentElement.dataset.theme = theme;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta && theme === "dark") meta.setAttribute("content", "#0d0c0b");
+        } catch (e) {
+          document.documentElement.dataset.theme = "light";
+        }
+      })();
+    </script>
     <link rel="icon" type="image/jpeg" href="/profile.jpg" />
 
     <meta property="og:type" content="website" />

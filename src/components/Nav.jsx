@@ -6,7 +6,31 @@ import Icon from "./Icon";
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [theme, setTheme] = useState(() =>
+    document.documentElement.dataset.theme === "dark" ? "dark" : "light"
+  );
   const location = useLocation();
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", theme === "dark" ? "#0d0c0b" : "#f2f1ee");
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((current) => {
+      const next = current === "dark" ? "light" : "dark";
+      try {
+        localStorage.setItem("lbf-theme", next);
+      } catch {
+        // Ignore storage failures (private mode, etc.)
+      }
+      return next;
+    });
+  };
+
+  const themeLabel = theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
+  const themeIcon = theme === "dark" ? "sun" : "moon";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -157,6 +181,18 @@ export default function Nav() {
           </div>
         </div>
       )}
+
+      <button
+        type="button"
+        className="theme-fab"
+        onClick={toggleTheme}
+        aria-label={themeLabel}
+        title={themeLabel}
+        aria-pressed={theme === "dark"}
+      >
+        <Icon name={themeIcon} size={18} />
+        <span>{theme === "dark" ? "Light mode" : "Dark mode"}</span>
+      </button>
     </>
   );
 }
